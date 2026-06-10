@@ -151,3 +151,11 @@ public enum SigLIP2NRIQAError: Error, CustomStringConvertible {
         }
     }
 }
+
+extension SigLIP2NRIQAScorer {
+    /// The IQA head safetensors vendored in this package's bundle, for callers that construct the
+    /// scorer with the designated init (e.g. a host pointing the backbone at its own model store).
+    public static var bundledHeadWeightsURL: URL? {
+        Bundle.module.url(forResource: "siglip2_iqa_head", withExtension: "safetensors")
+    }
+}
